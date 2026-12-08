@@ -16,37 +16,34 @@
 #define AHTX0_ADDR  0x38
 
 
-hw_timer_t * timer0 = NULL;
+//hw_timer_t * timer0 = NULL;
 
 
 Adafruit_SSD1306 display = Adafruit_SSD1306(COL, ROW, &Wire, OLED_RST);
-Adafruit_BMP280 bmp;
-Adafruit_AHTX0 aht;
+//Adafruit_BMP280 bmp;
+//Adafruit_AHTX0 aht;
 
-volatile bool sec = false;
 
-void IRAM_ATTR onTimer() {
-    sec = true;
-}
-
+//void IRAM_ATTR onTimer() {}
 //void IRAM_ATTR onButtonPress() {}
 
 void setup() {
   Serial.begin(115200);
   
 
-  pinMode(BUTTON, INPUT_PULLUP);
+  //pinMode(BUTTON, INPUT_PULLUP);
   //attachInterrupt(digitalPinToInterrupt(BUTTON), onButtonPress, FALLING);
 
-  timer0 = timerBegin(1000000);        
-  timerAttachInterrupt(timer0, &onTimer); 
-  timerAlarm(timer0, 1000000, true, 0); 
+  //timer0 = timerBegin(1000000);        
+  //timerAttachInterrupt(timer0, &onTimer); 
+  //timerAlarm(timer0, 1000000, true, 0); 
 
   Wire.begin(SDA, SCL);
 
-  aht.begin();
   
-  bmp.begin(BMP280_ADDR);
+  //aht.begin();
+  
+  //bmp.begin(BMP280_ADDR);
    
   if (!oled_init(display, 0x3C, 2, 2)) {   
     Serial.println("OLED non trovato");
@@ -55,30 +52,11 @@ void setup() {
   oled_riga("Avvio...", 1, CENTRO);
   oled_aggiorna();
 
+
+
+  display.clearDisplay();                                  
+  display.drawCircle(64, 32, 30, SSD1306_WHITE);    
+  display.display(); 
 }
 
-void loop() {
-  static long tempo;
-  static bool sensore = false;
-  sensors_event_t humidity, temp;
-  aht.getEvent(&humidity, &temp);
-  oled_pulisci();
-  if (sec) {
-    tempo++;
-    sec = false;
-    sensore ^= true;
-  }
-
-  oled_riga(String(tempo / 60) + ":" + String(tempo % 60), 2, CENTRO);
-
-  if (sensore) {
-    oled_titolo("AHTX0", 1);
-    oled_valore(String(temp.temperature) + " C", String(humidity.relative_humidity) + " %");
-
-  } else {
-    oled_titolo("BMP280", 1);
-    oled_valore(String(bmp.readTemperature()) + " C", String(bmp.readPressure() / 100.0F) + " hPa");
-  }
-  
-  oled_aggiorna();
-}
+void loop() {}
