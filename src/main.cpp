@@ -54,9 +54,16 @@ void setup() {
 
 
 
-  display.clearDisplay();                                  
-  display.drawCircle(64, 32, 30, SSD1306_WHITE);    
-  display.display(); 
+
 }
 
-void loop() {}
+void loop() {
+
+    for (int r = 2; r <= 30; r = r + 2) {
+      display.clearDisplay();
+      display.drawCircle(64, 32, r, SSD1306_WHITE);        
+      display.drawCircle(64, 32, 31 - r, SSD1306_WHITE);   
+      display.display();
+      delay(100);
+    }
+}
